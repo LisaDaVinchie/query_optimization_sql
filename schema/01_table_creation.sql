@@ -1,4 +1,5 @@
 -- PART 1: CREATE TABLES
+\echo 'Creating table customer...';
 CREATE TABLE IF NOT EXISTS public.customer
 (
     c_custkey INT PRIMARY KEY,
@@ -15,7 +16,10 @@ CREATE TABLE IF NOT EXISTS public.customer
 TABLESPACE pg_default;
 ALTER TABLE IF EXISTS public.customer
     OWNER TO postgres;
+\echo 'customer table created.';
 
+
+\echo 'Creating table lineitem...';
 CREATE TABLE IF NOT EXISTS public.lineitem
 (
     l_orderkey INT,
@@ -41,7 +45,9 @@ CREATE TABLE IF NOT EXISTS public.lineitem
 TABLESPACE pg_default;
 ALTER TABLE IF EXISTS public.lineitem
     OWNER TO postgres;
+\echo 'lineitem table created.';
 
+\echo 'Creating table nation...';
 CREATE TABLE IF NOT EXISTS public.region
 (
     r_regionkey INT PRIMARY KEY, -- identifier 5 regions are populated
@@ -51,7 +57,9 @@ CREATE TABLE IF NOT EXISTS public.region
 TABLESPACE pg_default;
 ALTER TABLE IF EXISTS public.region
     OWNER TO postgres;
+\echo 'region table created.';
 
+\echo 'Creating table nation...';
 CREATE TABLE IF NOT EXISTS public.nation
 (
     n_nationkey INT PRIMARY KEY, -- identifier 25 nations are populated
@@ -64,7 +72,9 @@ CREATE TABLE IF NOT EXISTS public.nation
 TABLESPACE pg_default;
 ALTER TABLE IF EXISTS public.nation
     OWNER TO postgres;
+\echo 'nation table created.';
 
+\echo 'Creating table part...';
 CREATE TABLE IF NOT EXISTS public.part
 (
     p_partkey INT PRIMARY KEY, -- identifier SF*200,000 are populated
@@ -80,7 +90,9 @@ CREATE TABLE IF NOT EXISTS public.part
 TABLESPACE pg_default;
 ALTER TABLE IF EXISTS public.part
     OWNER TO postgres;
+\echo 'part table created.';
 
+\echo 'Creating table supplier...';
 CREATE TABLE IF NOT EXISTS public.supplier
 (
     s_suppkey INT PRIMARY KEY, -- identifier SF*10,000 are populated
@@ -96,7 +108,9 @@ CREATE TABLE IF NOT EXISTS public.supplier
 TABLESPACE pg_default;
 ALTER TABLE IF EXISTS public.supplier
     OWNER TO postgres;
+\echo 'supplier table created.';
 
+\echo 'Creating table partsupp...';
 CREATE TABLE IF NOT EXISTS public.partsupp
 (
     ps_partkey INT,
@@ -111,7 +125,9 @@ CREATE TABLE IF NOT EXISTS public.partsupp
 TABLESPACE pg_default;
 ALTER TABLE IF EXISTS public.partsupp
     OWNER TO postgres;
+\echo 'partsupp table created.';
 
+\echo 'Creating table orders...';
 CREATE TABLE IF NOT EXISTS public.orders
 (
     o_orderkey INT PRIMARY KEY, -- Identifier SF*1,500,000 are sparsely populated
@@ -129,3 +145,4 @@ CREATE TABLE IF NOT EXISTS public.orders
 TABLESPACE pg_default;
 ALTER TABLE IF EXISTS public.orders
     OWNER TO postgres;
+\echo 'orders table created.';
